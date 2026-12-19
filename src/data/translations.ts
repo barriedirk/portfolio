@@ -262,6 +262,42 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       githubTooltip: "Ver repositorio en GitHub (se abre en nueva pestaña)",
       list: [
         {
+          id: "color-palette-generator",
+          title: "GENERADOR DE PALETAS DE COLOR",
+          tags: ["REACT", "ACCESSIBILITY", "VITE", "STORYBOOK"],
+          image: "/images/project_color_palette_generator.jpg",
+          summary:
+            "Generador paintbox de cinco colores con modos aleatorio, monocromático, análogo, complementario y triádico, bloqueo por color, historial de deshacer y rehacer, y exportación en un clic a variables CSS, códigos hex, temas de Tailwind v4, enlaces compartibles y escalas de tonos 50–950.",
+          highlights: [
+            "Selección de tinta basada en contraste calculada por muestra, para que cada etiqueta hex siga siendo legible sobre colores impredecibles",
+            "Motor de color puro y testeado con controles de separación de tono y contraste, y escalas OKLCH con mapeo de gamut para las rampas 50–950",
+            "Diálogos nativos, popover y View Transitions API con anuncios en regiones live, stories de accesibilidad en Storybook y pruebas de navegador con Vitest",
+          ],
+          liveUrl: "https://dk4f9qeap2kyd.cloudfront.net/",
+          repoUrl:
+            "https://github.com/barriedirk/frontend-mentor-exercise-48-color-palette-generator/tree/master/proyect",
+          codeSnippet: `function patternHue(
+  mode: Exclude<PaletteMode, "random">,
+  slot: number,
+  anchorIndex: number,
+  anchorHue: number,
+): number {
+  const distanceFromAnchor = (slot - anchorIndex + PALETTE_SIZE) % PALETTE_SIZE;
+  switch (mode) {
+    case "monochrome":
+      return anchorHue;
+    case "analogous":
+      return anchorHue + (slot - anchorIndex) * 20;
+    case "complementary":
+      return distanceFromAnchor % 2 === 0 ? anchorHue : anchorHue + 180;
+    case "triadic": {
+      const offsets = [0, 120, 240, 0, 120] as const;
+      return anchorHue + (offsets[distanceFromAnchor] ?? 0);
+    }
+  }
+}`,
+        },
+        {
           id: "link-sharing-app",
           title: "LINK-SHARING APP",
           tags: ["REACT", "EXPRESS", "POSTGRESQL", "NX"],
@@ -548,6 +584,112 @@ export class MemoryBoardComponent {
   onCardClick(cardIndex: number): void {
     this.store.dispatch(MemoryActions.flipCard({ cardIndex }));
   }
+}`,
+        },
+        {
+          id: "loopstudios-landing-page",
+          title: "LANDING PAGE DE LOOPSTUDIOS",
+          tags: ["SASS", "HTML5", "JAVASCRIPT"],
+          image: "/images/project_loopstudios_landing_page.jpg",
+          summary:
+            "Landing page responsiva para un estudio de realidad virtual construida con HTML semántico, arquitectura Sass modular 7-1 y JavaScript vanilla, con un hero a sangre de neón, una composición superpuesta de la intro, galería de creaciones en CSS Grid y menú móvil accesible.",
+          highlights: [
+            "Estructura Sass 7-1 modular con función rem(), mixins de breakpoints y grid-template-areas para componer las secciones superpuestas de intro y creaciones",
+            "Galería en CSS Grid con columnas auto-fill minmax, tarjetas con aspect-ratio fijo, superposición atenuada al hover y cambio de color del título",
+            "Menú móvil en JavaScript vanilla que sincroniza aria-expanded, bloquea el scroll del body y sustituye el icono hamburguesa por el de cierre",
+          ],
+          liveUrl:
+            "https://barriedirk.github.io/frontend-mentor-exercise-23-loopstudios-landing-page/",
+          repoUrl:
+            "https://github.com/barriedirk/frontend-mentor-exercise-23-loopstudios-landing-page",
+          codeSnippet: `@include respondMinWidth(phone) {
+  &__gallery {
+    display: grid;
+    grid-area: hero__gallery;
+    grid-template-areas:
+      "hero__section_title hero__see_all_link"
+      "hero__gallery__list hero__gallery__list";
+
+    &--list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(rem(256), 1fr));
+      gap: rem(32);
+    }
+  }
+}`,
+        },
+        {
+          id: "body-mass-index-calculator",
+          title: "CALCULADORA DE ÍNDICE DE MASA CORPORAL (IMC)",
+          tags: ["JAVASCRIPT", "CSS", "HTML5"],
+          image: "/images/project_body_mass_index_calculator.jpg",
+          summary:
+            "Calculadora de IMC responsiva construida con JavaScript vanilla y CSS, con selección de unidades métricas e imperiales, resultado en vivo con clasificación de peso y rango de peso saludable, y secciones fieles al diseño sobre hábitos y limitaciones del IMC.",
+          highlights: [
+            "Módulo de cálculo puro que aísla las fórmulas de IMC métricas e imperiales, las conversiones de unidades de altura y peso y el redondeo del rango saludable 18.5–24.9",
+            "Máscara de entrada en eventos keydown e input que aplica límites de decimales por campo, un solo punto decimal y vuelve automáticamente a cero al salir de un campo vacío",
+            "Resultados recalculados en vivo en cada keyup, con cambio de unidades que convierte y traslada los valores ingresados entre los fieldsets métrico e imperial",
+          ],
+          liveUrl:
+            "https://barriedirk.github.io/frontend-mentor-exercise-20-body-mass-index-calculator/",
+          repoUrl:
+            "https://github.com/barriedirk/frontend-mentor-exercise-20-body-mass-index-calculator",
+          codeSnippet: `export const calculateImperialBMI = ({
+  heightFt,
+  heightIn,
+  weightSt,
+  weightLbs,
+}) => {
+  const totalHeightIn = heightFt * 12 + heightIn;
+  const totalWeightLbs = weightSt * 14 + weightLbs;
+
+  const bmi = (totalWeightLbs * 703) / totalHeightIn ** 2;
+
+  return bmi === Infinity || Number.isNaN(bmi) ? 0 : bmi;
+};
+
+export const calculateMetricBMI = ({ heightCm, weightKg }) => {
+  const heightM = heightCm / 100;
+  const bmi = weightKg / heightM ** 2;
+
+  return bmi === Infinity || Number.isNaN(bmi) ? 0 : bmi;
+};`,
+        },
+        {
+          id: "news-homepage",
+          title: "PÁGINA DE INICIO DE NOTICIAS",
+          tags: ["HTML5", "CSS", "CSS GRID", "ACCESSIBILITY"],
+          image: "/images/project_news_homepage.jpg",
+          summary:
+            "Página de inicio de noticias sin JavaScript construida con HTML semántico y CSS artesanal, con un layout de tres columnas en CSS Grid usando áreas nombradas, un menú móvil solo con CSS activado por checkbox y overlay, y enlace de salto y utilidades de accesibilidad.",
+          highlights: [
+            "Layout de escritorio compuesto con CSS Grid y grid-template-areas (hero, news, featured-articles), un grid anidado de dos columnas para el hero desde 769px y un contenedor de 1100px de ancho máximo",
+            "Navegación móvil implementada con un checkbox oculto y selectores hermanos: drawer deslizante, overlay de fondo y cambio de icono hamburguesa a cierre sin una línea de JavaScript",
+            "Accesibilidad integrada con enlace para saltar al contenido visible al enfocar, helper visually-hidden, etiquetas ARIA y metadatos JSON-LD de schema.org Person",
+          ],
+          liveUrl:
+            "https://barriedirk.github.io/frontend-mentor-exercise-18-news-homepage/",
+          repoUrl:
+            "https://github.com/barriedirk/frontend-mentor-exercise-18-news-homepage",
+          codeSnippet: `.header__menu-toggle:checked ~ .header__menu--overlay {
+  display: block;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.header__menu-toggle:checked ~ .header__menu--wrapper {
+  position: fixed;
+  display: block;
+}
+
+.header__menu-toggle:checked ~ .header__menu--wrapper .header__menu {
+  display: flex;
+  margin-top: 80px;
 }`,
         },
       ],
