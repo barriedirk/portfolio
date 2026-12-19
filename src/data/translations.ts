@@ -32,6 +32,17 @@ export interface Translations {
     contactBtn: string;
     portraitAlt: string;
   };
+  about: {
+    sectionTitle: string;
+    paragraphs: string[];
+    facts: {
+      label: string;
+      value: string;
+    }[];
+    cvBtn: string;
+    cvAria: string;
+    cvHref: string;
+  };
   skills: {
     sectionAria: string;
     sectionTitle: string;
@@ -40,6 +51,19 @@ export interface Translations {
       name: string;
       years: number;
     }[];
+  };
+  experience: {
+    sectionTitle: string;
+    jobs: {
+      dates: string;
+      location: string;
+      role: string;
+      company: string;
+      description: string;
+      bullets: string[];
+      stack: string;
+    }[];
+    earlierNote: string;
   };
   projects: {
     sectionTitle: string;
@@ -123,19 +147,89 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       contactBtn: "CONTACT ME",
       portraitAlt: "Barrie Freyre portrait",
     },
+    about: {
+      sectionTitle: "About me",
+      paragraphs: [
+        "I’m a software engineer based in Lima, Peru, with more than 15 years designing, building and maintaining web applications for SaaS platforms, B2B products and enterprise systems.",
+        "Most of my career has been on the frontend — Angular, React and TypeScript — complemented by REST and SOAP integrations, legacy modernization and production support. I care about accessible, well-structured interfaces, and I enjoy turning complex business requirements into clear, reliable UI.",
+        "I’m currently open to remote frontend roles where I can bring that mix of product experience, accessibility and pragmatic engineering to a team that ships.",
+      ],
+      facts: [
+        { label: "Experience", value: "15+ years" },
+        { label: "Location", value: "Lima, Peru · GMT-5" },
+        { label: "Languages", value: "Spanish native · English B1" },
+        { label: "Availability", value: "Remote · Full-time" },
+      ],
+      cvBtn: "DOWNLOAD CV",
+      cvAria: "Download Barrie Freyre’s CV in English (PDF)",
+      cvHref: "/cv/barrie-freyre-cv-en.pdf",
+    },
     skills: {
       sectionAria: "Technical skills and experience",
       sectionTitle: "Skills",
       yearsExperience: (count: number) => `${count} Years Experience`,
       skills: [
-        { name: "HTML", years: 10 },
-        { name: "CSS", years: 10 },
-        { name: "Javascript", years: 10 },
+        { name: "HTML", years: 15 },
+        { name: "CSS", years: 15 },
+        { name: "Javascript", years: 15 },
         { name: "Accessibility", years: 7 },
         { name: "React", years: 5 },
         { name: "Angular", years: 5 },
         { name: "SASS", years: 5 },
       ],
+    },
+    experience: {
+      sectionTitle: "Experience",
+      jobs: [
+        {
+          dates: "Sep 2020 – Aug 2024",
+          location: "Remote (US)",
+          role: "Senior Frontend Engineer",
+          company: "EverCommerce / SalonBiz",
+          description:
+            "SaaS platform for beauty salons and spas covering appointment scheduling, point of sale, customer management, marketing, reporting and online booking. After SalonBiz was acquired by EverCommerce, I continued on the platform under an EverCommerce contract.",
+          bullets: [
+            "Developed and maintained features across the Angular appointment scheduling, customer, POS, reporting, marketing and configuration modules.",
+            "Designed and implemented the Targeted List module, letting marketing teams segment customers with configurable criteria, save configurations and export data for targeted campaigns.",
+            "Contributed to the React-based Online Booking platform inside an Nx monorepo, using Redux Toolkit for state management and building customer-facing features.",
+            "Investigated and resolved production issues through frontend debugging and API response validation, working with backend engineers to keep applications stable.",
+          ],
+          stack:
+            "Angular · React · TypeScript · RxJS · Nx · Redux Toolkit · REST APIs",
+        },
+        {
+          dates: "Oct 2019 – Sep 2020",
+          location: "Remote",
+          role: "Senior Frontend Engineer",
+          company: "SalonBiz",
+          description:
+            "Angular-based SaaS platform for beauty salons and spas, supporting appointment scheduling, customer management and daily salon operations.",
+          bullets: [
+            "Built and maintained frontend features for appointment scheduling, customer management and salon business workflows.",
+            "Integrated frontend features with REST APIs, handling asynchronous data flows and communication with backend services.",
+            "Refactored existing Angular modules, investigated frontend issues and resolved production defects to maintain application stability.",
+            "Worked with product and development teams to translate business requirements into features and deliver incremental improvements.",
+          ],
+          stack: "Angular · TypeScript · JavaScript · REST APIs",
+        },
+        {
+          dates: "Dec 2008 – Oct 2019",
+          location: "Remote (Canada)",
+          role: "Senior Web Development Engineer",
+          company: "Nexolink Inc.",
+          description:
+            "B2B software for international payments and foreign exchange operations, including e2eFX, a financial services platform used for FX and payment workflows.",
+          bullets: [
+            "Developed and enhanced web application features for e2eFX, supporting foreign exchange operations and international payment workflows.",
+            "Built and customized white-label applications that let clients configure branding, themes and application behavior.",
+            "Integrated web applications with backend services through SOAP and REST APIs.",
+            "Maintained and enhanced enterprise apps built with ASP.NET Web Forms, ASP Classic, PHP and WordPress, and supported production troubleshooting.",
+          ],
+          stack:
+            "JavaScript · jQuery · HTML · CSS · ASP.NET · PHP · SOAP · REST APIs · SQL Server",
+        },
+      ],
+      earlierNote: "Earlier experience and references available on request.",
     },
     projects: {
       sectionTitle: "Projects",
@@ -223,19 +317,90 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       contactBtn: "CONTÁCTAME",
       portraitAlt: "Retrato de Barrie Freyre",
     },
+    about: {
+      sectionTitle: "Sobre mí",
+      paragraphs: [
+        "Soy ingeniero de software y vivo en Lima, Perú. Tengo más de 15 años diseñando, construyendo y manteniendo aplicaciones web para plataformas SaaS, productos B2B y sistemas empresariales.",
+        "La mayor parte de mi carrera ha sido en el frontend — Angular, React y TypeScript — complementado con integraciones REST y SOAP, modernización de aplicaciones heredadas y soporte en producción. Me importan las interfaces accesibles y bien estructuradas, y disfruto convertir requerimientos de negocio complejos en UI clara y confiable.",
+        "Hoy estoy abierto a roles frontend remotos donde pueda aportar esa mezcla de experiencia de producto, accesibilidad e ingeniería pragmática a un equipo que entrega.",
+      ],
+      facts: [
+        { label: "Experiencia", value: "15+ años" },
+        { label: "Ubicación", value: "Lima, Perú · GMT-5" },
+        { label: "Idiomas", value: "Español nativo · Inglés B1" },
+        { label: "Disponibilidad", value: "Remoto · Tiempo completo" },
+      ],
+      cvBtn: "DESCARGAR CV",
+      cvAria: "Descargar el CV de Barrie Freyre en español (PDF)",
+      cvHref: "/cv/barrie-freyre-cv-es.pdf",
+    },
     skills: {
       sectionAria: "Habilidades técnicas y experiencia",
       sectionTitle: "Habilidades",
       yearsExperience: (count: number) => `${count} años de experiencia`,
       skills: [
-        { name: "HTML", years: 10 },
-        { name: "CSS", years: 10 },
-        { name: "Javascript", years: 10 },
+        { name: "HTML", years: 15 },
+        { name: "CSS", years: 15 },
+        { name: "Javascript", years: 15 },
         { name: "Accessibility", years: 7 },
         { name: "React", years: 5 },
         { name: "Angular", years: 5 },
         { name: "SASS", years: 5 },
       ],
+    },
+    experience: {
+      sectionTitle: "Experiencia",
+      jobs: [
+        {
+          dates: "Sep 2020 – Ago 2024",
+          location: "Remoto (EE. UU.)",
+          role: "Ingeniero Frontend Senior",
+          company: "EverCommerce / SalonBiz",
+          description:
+            "Plataforma SaaS para salones de belleza y spas que cubre gestión de citas, punto de venta, clientes, marketing, reportes y reservas en línea. Tras la adquisición de SalonBiz por EverCommerce, continué en la plataforma bajo contrato con EverCommerce.",
+          bullets: [
+            "Desarrollé y mantuve funcionalidades en los módulos Angular de citas, clientes, POS, reportes, marketing y configuración.",
+            "Diseñé e implementé el módulo Targeted List, que permite a marketing segmentar clientes con criterios configurables, guardar configuraciones y exportar datos para campañas dirigidas.",
+            "Contribuí a la plataforma Online Booking basada en React dentro de un monorepositorio Nx, usando Redux Toolkit para el estado y construyendo funcionalidades de cara al cliente.",
+            "Investigué y resolví incidencias en producción mediante depuración frontend y validación de respuestas de APIs, junto a ingenieros backend para mantener la estabilidad.",
+          ],
+          stack:
+            "Angular · React · TypeScript · RxJS · Nx · Redux Toolkit · APIs REST",
+        },
+        {
+          dates: "Oct 2019 – Sep 2020",
+          location: "Remoto",
+          role: "Ingeniero Frontend Senior",
+          company: "SalonBiz",
+          description:
+            "Plataforma SaaS basada en Angular para salones de belleza y spas, con soporte para gestión de citas, clientes y operaciones diarias del salón.",
+          bullets: [
+            "Desarrollé y mantuve funcionalidades frontend para la gestión de citas, clientes y flujos operativos del salón.",
+            "Integré funcionalidades frontend con APIs REST, gestionando flujos asíncronos y la comunicación con servicios backend.",
+            "Refactoricé módulos Angular existentes, investigué problemas frontend y resolví defectos en producción para mantener la estabilidad.",
+            "Trabajé con equipos de producto y desarrollo para convertir requerimientos de negocio en funcionalidades y entregar mejoras incrementales.",
+          ],
+          stack: "Angular · TypeScript · JavaScript · APIs REST",
+        },
+        {
+          dates: "Dic 2008 – Oct 2019",
+          location: "Remoto (Canadá)",
+          role: "Ingeniero Senior de Desarrollo Web",
+          company: "Nexolink Inc.",
+          description:
+            "Software B2B para pagos internacionales y operaciones de cambio de divisas, incluyendo e2eFX, una plataforma de servicios financieros para flujos de FX y pagos.",
+          bullets: [
+            "Desarrollé y mejoré funcionalidades web de e2eFX, dando soporte a operaciones de cambio de divisas y flujos de pagos internacionales.",
+            "Construí y personalicé aplicaciones white-label que permitían a los clientes configurar identidad visual, temas y comportamiento.",
+            "Integré aplicaciones web con servicios backend mediante APIs SOAP y REST.",
+            "Mantuve y mejoré aplicaciones empresariales heredadas con ASP.NET Web Forms, ASP Classic, PHP y WordPress, y brindé soporte en producción.",
+          ],
+          stack:
+            "JavaScript · jQuery · HTML · CSS · ASP.NET · PHP · SOAP · APIs REST · SQL Server",
+        },
+      ],
+      earlierNote:
+        "Experiencia anterior y referencias disponibles a solicitud.",
     },
     projects: {
       sectionTitle: "Proyectos",

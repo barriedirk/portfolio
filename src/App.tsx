@@ -9,7 +9,9 @@ import { PatternRings } from "./components/Icons";
 import { ProjectModal } from "./components/ProjectModal";
 import { DesignSystemModal } from "./components/DesignSystemModal";
 import { HeroSection } from "./components/HeroSection";
+import { AboutSection } from "./components/AboutSection";
 import { SkillsList } from "./components/SkillsList";
+import { ExperienceSection } from "./components/ExperienceSection";
 import { ProjectsList } from "./components/ProjectsList";
 import { ContactSection } from "./components/ContactSection";
 import { SiteHeader } from "./components/SiteHeader";
@@ -96,6 +98,9 @@ export default function App() {
         <main id="content" tabIndex={-1} className="outline-none">
           <HeroSection t={t.hero} onContactClick={scrollToContact} />
 
+          {/* ABOUT SECTION */}
+          <AboutSection t={t.about} />
+
           {/* SKILLS SECTION */}
           <section
             aria-labelledby="skills-heading"
@@ -114,6 +119,9 @@ export default function App() {
             {/* Decorative Rings Bottom-Right of Skills */}
             <PatternRings className="absolute -right-[344px] -bottom-[64px] md:-right-[332px] md:-bottom-[64px] lg:-right-[404px] lg:-bottom-[50px] z-0" />
           </section>
+
+          {/* EXPERIENCE SECTION */}
+          <ExperienceSection t={t.experience} />
 
           {/* PROJECTS SECTION */}
           <section
