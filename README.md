@@ -40,23 +40,28 @@ My personal portfolio of projects. It showcases the front-end applications I've 
 
 ## Getting started
 
-**Prerequisites:** Node.js 20+
+This project uses **pnpm** as its package manager.
+
+**Prerequisites:**
+
+- **Node.js** `^20.19.0 || >=22.12.0` (minimum required by Vite 8)
+- **pnpm** — install it with `npm install -g pnpm` or via [Corepack](https://pnpm.io/installation)
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Start the dev server on http://localhost:3000
-npm run dev
+pnpm dev
 
 # Type-check
-npm run lint
+pnpm lint
 
 # Production build
-npm run build
+pnpm build
 
 # Preview the production build
-npm run preview
+pnpm preview
 ```
 
 No environment variables are required to run the portfolio locally.
