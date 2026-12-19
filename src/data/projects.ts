@@ -223,6 +223,67 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
 }`,
   },
   {
+    id: "entertainment-web-app",
+    title: "ENTERTAINMENT WEB APP",
+    tags: ["REACT", "REDUX", "TAILWIND CSS", "REACT ROUTER"],
+    image: "/images/project_entertainment_web_app.jpg",
+    summary:
+      "Multi-page streaming catalog entertainment app built with React and Redux, featuring real-time debounced title search across movies & TV series, category filtering, and bookmarked media lists.",
+    highlights: [
+      "Redux Toolkit slice managing bookmark toggling with local storage synchronization",
+      "Accessible keyboard-navigable card rails and responsive CSS grid for seamless browsing",
+      "Debounced dynamic search filter updating results smoothly without layout shifts",
+    ],
+    liveUrl:
+      "https://barriedirk.github.io/frontend-mentor-exercise-34-entertainment-web-app/#/",
+    repoUrl:
+      "https://github.com/barriedirk/frontend-mentor-exercise-34-entertainment-web-app",
+    codeSnippet: `export const entertainmentSlice = createSlice({
+  name: 'entertainment',
+  initialState,
+  reducers: {
+    toggleBookmark: (state, action: PayloadAction<string>) => {
+      const item = state.media.find(m => m.id === action.payload);
+      if (item) {
+        item.isBookmarked = !item.isBookmarked;
+        saveBookmarksToStorage(state.media.filter(m => m.isBookmarked).map(m => m.id));
+      }
+    },
+  },
+});`,
+  },
+  {
+    id: "memory-game",
+    title: "MEMORY GAME",
+    tags: ["ANGULAR", "NGRX", "RXJS", "SCSS"],
+    image: "/images/project_memory_game.jpg",
+    summary:
+      "Feature-packed memory matching game built in Angular with NgRx state management, RxJS streams, configurable grid sizes (4x4, 6x6), icon or number tokens, and 1 to 4 multiplayer turn tracking.",
+    highlights: [
+      "NgRx reactive state machine orchestrating multiplayer turn rotations, pairs discovered, and tiebreakers",
+      "RxJS timer streams powering accurate solo countdowns and move counters",
+      "Hardware-accelerated 3D card flip animations built with modular SCSS transitions",
+    ],
+    liveUrl:
+      "https://barriedirk.github.io/frontend-mentor-exercise-33-memory-game/#/",
+    repoUrl:
+      "https://github.com/barriedirk/frontend-mentor-exercise-33-memory-game",
+    codeSnippet: `@Component({
+  selector: 'app-memory-board',
+  templateUrl: './memory-board.component.html',
+  styleUrls: ['./memory-board.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class MemoryBoardComponent {
+  cards$ = this.store.select(selectCards);
+  isLocked$ = this.store.select(selectIsBoardLocked);
+
+  onCardClick(cardIndex: number): void {
+    this.store.dispatch(MemoryActions.flipCard({ cardIndex }));
+  }
+}`,
+  },
+  {
     id: "space-tourism-website",
     title: "SPACE TOURISM WEBSITE",
     tags: ["ASTRO", "TAILWIND CSS"],
@@ -288,67 +349,6 @@ const { destination = destinations[0] } = Astro.props;
       }
     }
     return bestScore;
-  }
-}`,
-  },
-  {
-    id: "entertainment-web-app",
-    title: "ENTERTAINMENT WEB APP",
-    tags: ["REACT", "REDUX", "TAILWIND CSS", "REACT ROUTER"],
-    image: "/images/project_entertainment_web_app.jpg",
-    summary:
-      "Multi-page streaming catalog entertainment app built with React and Redux, featuring real-time debounced title search across movies & TV series, category filtering, and bookmarked media lists.",
-    highlights: [
-      "Redux Toolkit slice managing bookmark toggling with local storage synchronization",
-      "Accessible keyboard-navigable card rails and responsive CSS grid for seamless browsing",
-      "Debounced dynamic search filter updating results smoothly without layout shifts",
-    ],
-    liveUrl:
-      "https://barriedirk.github.io/frontend-mentor-exercise-34-entertainment-web-app/#/",
-    repoUrl:
-      "https://github.com/barriedirk/frontend-mentor-exercise-34-entertainment-web-app",
-    codeSnippet: `export const entertainmentSlice = createSlice({
-  name: 'entertainment',
-  initialState,
-  reducers: {
-    toggleBookmark: (state, action: PayloadAction<string>) => {
-      const item = state.media.find(m => m.id === action.payload);
-      if (item) {
-        item.isBookmarked = !item.isBookmarked;
-        saveBookmarksToStorage(state.media.filter(m => m.isBookmarked).map(m => m.id));
-      }
-    },
-  },
-});`,
-  },
-  {
-    id: "memory-game",
-    title: "MEMORY GAME",
-    tags: ["ANGULAR", "NGRX", "RXJS", "SCSS"],
-    image: "/images/project_memory_game.jpg",
-    summary:
-      "Feature-packed memory matching game built in Angular with NgRx state management, RxJS streams, configurable grid sizes (4x4, 6x6), icon or number tokens, and 1 to 4 multiplayer turn tracking.",
-    highlights: [
-      "NgRx reactive state machine orchestrating multiplayer turn rotations, pairs discovered, and tiebreakers",
-      "RxJS timer streams powering accurate solo countdowns and move counters",
-      "Hardware-accelerated 3D card flip animations built with modular SCSS transitions",
-    ],
-    liveUrl:
-      "https://barriedirk.github.io/frontend-mentor-exercise-33-memory-game/#/",
-    repoUrl:
-      "https://github.com/barriedirk/frontend-mentor-exercise-33-memory-game",
-    codeSnippet: `@Component({
-  selector: 'app-memory-board',
-  templateUrl: './memory-board.component.html',
-  styleUrls: ['./memory-board.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
-export class MemoryBoardComponent {
-  cards$ = this.store.select(selectCards);
-  isLocked$ = this.store.select(selectIsBoardLocked);
-
-  onCardClick(cardIndex: number): void {
-    this.store.dispatch(MemoryActions.flipCard({ cardIndex }));
   }
 }`,
   },

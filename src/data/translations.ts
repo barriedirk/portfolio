@@ -457,6 +457,67 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
 }`,
         },
         {
+          id: "entertainment-web-app",
+          title: "APP WEB DE ENTRETENIMIENTO",
+          tags: ["REACT", "REDUX", "TAILWIND CSS", "REACT ROUTER"],
+          image: "/images/project_entertainment_web_app.jpg",
+          summary:
+            "Aplicación de catálogo de streaming y entretenimiento con React y Redux, búsqueda instantánea en tiempo real entre películas y series, filtros por categorías y gestión de marcadores guardados.",
+          highlights: [
+            "Redux Toolkit para gestionar el guardado de marcadores con sincronización en almacenamiento local",
+            "Rieles de tarjetas accesibles por teclado y cuadrícula responsiva con Tailwind CSS",
+            "Filtro de búsqueda en tiempo real con debounce que actualiza los resultados sin saltos visuales",
+          ],
+          liveUrl:
+            "https://barriedirk.github.io/frontend-mentor-exercise-34-entertainment-web-app/#/",
+          repoUrl:
+            "https://github.com/barriedirk/frontend-mentor-exercise-34-entertainment-web-app",
+          codeSnippet: `export const entertainmentSlice = createSlice({
+  name: 'entertainment',
+  initialState,
+  reducers: {
+    toggleBookmark: (state, action: PayloadAction<string>) => {
+      const item = state.media.find(m => m.id === action.payload);
+      if (item) {
+        item.isBookmarked = !item.isBookmarked;
+        saveBookmarksToStorage(state.media.filter(m => m.isBookmarked).map(m => m.id));
+      }
+    },
+  },
+});`,
+        },
+        {
+          id: "memory-game",
+          title: "JUEGO DE MEMORIA",
+          tags: ["ANGULAR", "NGRX", "RXJS", "SCSS"],
+          image: "/images/project_memory_game.jpg",
+          summary:
+            "Juego de memoria interactivo desarrollado en Angular con gestión de estado en NgRx y flujos RxJS, tableros configurables (4x4 y 6x6), fichas de números o iconos y modo multijugador de 1 a 4 personas.",
+          highlights: [
+            "Máquina de estados reactiva con NgRx para rotación de turnos, conteo de pares y desempates",
+            "Flujos reactivos de temporizador con RxJS para el modo individual y conteo de movimientos",
+            "Animaciones 3D de volteo de tarjetas aceleradas por hardware con SCSS modular",
+          ],
+          liveUrl:
+            "https://barriedirk.github.io/frontend-mentor-exercise-33-memory-game/#/",
+          repoUrl:
+            "https://github.com/barriedirk/frontend-mentor-exercise-33-memory-game",
+          codeSnippet: `@Component({
+  selector: 'app-memory-board',
+  templateUrl: './memory-board.component.html',
+  styleUrls: ['./memory-board.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class MemoryBoardComponent {
+  cards$ = this.store.select(selectCards);
+  isLocked$ = this.store.select(selectIsBoardLocked);
+
+  onCardClick(cardIndex: number): void {
+    this.store.dispatch(MemoryActions.flipCard({ cardIndex }));
+  }
+}`,
+        },
+        {
           id: "space-tourism-website",
           title: "SITIO WEB TURISMO ESPACIAL",
           tags: ["ASTRO", "TAILWIND CSS"],
@@ -522,67 +583,6 @@ const { destination = destinations[0] } = Astro.props;
       }
     }
     return bestScore;
-  }
-}`,
-        },
-        {
-          id: "entertainment-web-app",
-          title: "APP WEB DE ENTRETENIMIENTO",
-          tags: ["REACT", "REDUX", "TAILWIND CSS", "REACT ROUTER"],
-          image: "/images/project_entertainment_web_app.jpg",
-          summary:
-            "Aplicación de catálogo de streaming y entretenimiento con React y Redux, búsqueda instantánea en tiempo real entre películas y series, filtros por categorías y gestión de marcadores guardados.",
-          highlights: [
-            "Redux Toolkit para gestionar el guardado de marcadores con sincronización en almacenamiento local",
-            "Rieles de tarjetas accesibles por teclado y cuadrícula responsiva con Tailwind CSS",
-            "Filtro de búsqueda en tiempo real con debounce que actualiza los resultados sin saltos visuales",
-          ],
-          liveUrl:
-            "https://barriedirk.github.io/frontend-mentor-exercise-34-entertainment-web-app/#/",
-          repoUrl:
-            "https://github.com/barriedirk/frontend-mentor-exercise-34-entertainment-web-app",
-          codeSnippet: `export const entertainmentSlice = createSlice({
-  name: 'entertainment',
-  initialState,
-  reducers: {
-    toggleBookmark: (state, action: PayloadAction<string>) => {
-      const item = state.media.find(m => m.id === action.payload);
-      if (item) {
-        item.isBookmarked = !item.isBookmarked;
-        saveBookmarksToStorage(state.media.filter(m => m.isBookmarked).map(m => m.id));
-      }
-    },
-  },
-});`,
-        },
-        {
-          id: "memory-game",
-          title: "JUEGO DE MEMORIA",
-          tags: ["ANGULAR", "NGRX", "RXJS", "SCSS"],
-          image: "/images/project_memory_game.jpg",
-          summary:
-            "Juego de memoria interactivo desarrollado en Angular con gestión de estado en NgRx y flujos RxJS, tableros configurables (4x4 y 6x6), fichas de números o iconos y modo multijugador de 1 a 4 personas.",
-          highlights: [
-            "Máquina de estados reactiva con NgRx para rotación de turnos, conteo de pares y desempates",
-            "Flujos reactivos de temporizador con RxJS para el modo individual y conteo de movimientos",
-            "Animaciones 3D de volteo de tarjetas aceleradas por hardware con SCSS modular",
-          ],
-          liveUrl:
-            "https://barriedirk.github.io/frontend-mentor-exercise-33-memory-game/#/",
-          repoUrl:
-            "https://github.com/barriedirk/frontend-mentor-exercise-33-memory-game",
-          codeSnippet: `@Component({
-  selector: 'app-memory-board',
-  templateUrl: './memory-board.component.html',
-  styleUrls: ['./memory-board.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
-export class MemoryBoardComponent {
-  cards$ = this.store.select(selectCards);
-  isLocked$ = this.store.select(selectIsBoardLocked);
-
-  onCardClick(cardIndex: number): void {
-    this.store.dispatch(MemoryActions.flipCard({ cardIndex }));
   }
 }`,
         },
