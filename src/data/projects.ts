@@ -1,8 +1,3 @@
-export interface SkillItem {
-  name: string;
-  experience: string;
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
@@ -16,16 +11,6 @@ export interface ProjectItem {
 }
 
 export const HERO_PORTRAIT_IMAGE = "/images/barrie_freyre_portrait.jpg";
-
-export const SKILLS_DATA: SkillItem[] = [
-  { name: "HTML", experience: "10+ Years Experience" },
-  { name: "CSS", experience: "10+ Years Experience" },
-  { name: "Javascript", experience: "10+ Years Experience" },
-  { name: "Accessibility", experience: "8+ Years Experience" },
-  { name: "React", experience: "5+ Years Experience" },
-  { name: "Angular", experience: "5+ Years Experience" },
-  { name: "Sass", experience: "5+ Years Experience" },
-];
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {

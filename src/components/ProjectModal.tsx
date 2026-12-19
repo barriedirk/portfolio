@@ -140,6 +140,9 @@ export function ProjectModal({
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/15 bg-[#151515]">
           <div>
+            <span className="inline-block mb-1.5 text-[10px] md:text-[11px] font-bold uppercase tracking-[1.4px] leading-none text-[#4EE1A0]">
+              {t.challengeBadge}
+            </span>
             <h2
               id="modal-project-title"
               className="heading-m uppercase text-white"

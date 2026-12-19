@@ -43,15 +43,6 @@ export interface Translations {
     cvAria: string;
     cvHref: string;
   };
-  skills: {
-    sectionAria: string;
-    sectionTitle: string;
-    yearsExperience: (count: number) => string;
-    skills: {
-      name: string;
-      years: number;
-    }[];
-  };
   experience: {
     sectionTitle: string;
     jobs: {
@@ -67,6 +58,8 @@ export interface Translations {
   };
   projects: {
     sectionTitle: string;
+    intro: string;
+    challengeBadge: string;
     contactBtn: string;
     viewProject: string;
     viewCode: string;
@@ -164,20 +157,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cvAria: "Download Barrie Freyre’s CV in English (PDF)",
       cvHref: "/cv/barrie-freyre-cv-en.pdf",
     },
-    skills: {
-      sectionAria: "Technical skills and experience",
-      sectionTitle: "Skills",
-      yearsExperience: (count: number) => `${count} Years Experience`,
-      skills: [
-        { name: "HTML", years: 15 },
-        { name: "CSS", years: 15 },
-        { name: "Javascript", years: 15 },
-        { name: "Accessibility", years: 7 },
-        { name: "React", years: 5 },
-        { name: "Angular", years: 5 },
-        { name: "SASS", years: 5 },
-      ],
-    },
     experience: {
       sectionTitle: "Experience",
       jobs: [
@@ -232,7 +211,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       earlierNote: "Earlier experience and references available on request.",
     },
     projects: {
-      sectionTitle: "Projects",
+      sectionTitle: "Challenges & builds",
+      intro:
+        "Self-directed Frontend Mentor challenges. The brief and visual design come from the challenge; the architecture, implementation, accessibility and technical decisions are mine. Production work for companies is described under Experience and in my CV.",
+      challengeBadge: "FRONTEND MENTOR CHALLENGE",
       contactBtn: "CONTACT ME",
       viewProject: "VIEW PROJECT",
       viewCode: "VIEW CODE",
@@ -334,20 +316,6 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       cvAria: "Descargar el CV de Barrie Freyre en español (PDF)",
       cvHref: "/cv/barrie-freyre-cv-es.pdf",
     },
-    skills: {
-      sectionAria: "Habilidades técnicas y experiencia",
-      sectionTitle: "Habilidades",
-      yearsExperience: (count: number) => `${count} años de experiencia`,
-      skills: [
-        { name: "HTML", years: 15 },
-        { name: "CSS", years: 15 },
-        { name: "Javascript", years: 15 },
-        { name: "Accessibility", years: 7 },
-        { name: "React", years: 5 },
-        { name: "Angular", years: 5 },
-        { name: "SASS", years: 5 },
-      ],
-    },
     experience: {
       sectionTitle: "Experiencia",
       jobs: [
@@ -403,7 +371,10 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         "Experiencia anterior y referencias disponibles a solicitud.",
     },
     projects: {
-      sectionTitle: "Proyectos",
+      sectionTitle: "Retos y desarrollos",
+      intro:
+        "Retos de Frontend Mentor resueltos por mi cuenta. El brief y el diseño visual vienen del reto; la arquitectura, la implementación, la accesibilidad y las decisiones técnicas son mías. El trabajo de producción para empresas está descrito en Experiencia y en mi CV.",
+      challengeBadge: "RETO DE FRONTEND MENTOR",
       contactBtn: "CONTÁCTAME",
       viewProject: "VER PROYECTO",
       viewCode: "VER CÓDIGO",

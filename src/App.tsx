@@ -5,12 +5,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Language, TRANSLATIONS, TranslatedProject } from "./data/translations";
-import { PatternRings } from "./components/Icons";
 import { ProjectModal } from "./components/ProjectModal";
 import { DesignSystemModal } from "./components/DesignSystemModal";
 import { HeroSection } from "./components/HeroSection";
 import { AboutSection } from "./components/AboutSection";
-import { SkillsList } from "./components/SkillsList";
 import { ExperienceSection } from "./components/ExperienceSection";
 import { ProjectsList } from "./components/ProjectsList";
 import { ContactSection } from "./components/ContactSection";
@@ -101,25 +99,6 @@ export default function App() {
           {/* ABOUT SECTION */}
           <AboutSection t={t.about} />
 
-          {/* SKILLS SECTION */}
-          <section
-            aria-labelledby="skills-heading"
-            className="relative max-w-[1110px] mx-auto px-4 md:px-8 lg:px-0 border-t border-white/25 border-b md:border-b-0 py-10 md:pt-[52px] md:pb-0 lg:pt-[72px] mb-20 md:mb-[100px] lg:mb-[140px]"
-          >
-            {/* Screen reader section heading for landmark outline */}
-            <h2 id="skills-heading" className="sr-only">
-              {t.skills.sectionTitle}
-            </h2>
-
-            <SkillsList
-              skills={t.skills.skills}
-              yearsExperience={t.skills.yearsExperience}
-            />
-
-            {/* Decorative Rings Bottom-Right of Skills */}
-            <PatternRings className="absolute -right-[344px] -bottom-[64px] md:-right-[332px] md:-bottom-[64px] lg:-right-[404px] lg:-bottom-[50px] z-0" />
-          </section>
-
           {/* EXPERIENCE SECTION */}
           <ExperienceSection t={t.experience} />
 
@@ -130,18 +109,23 @@ export default function App() {
             className="max-w-[1110px] mx-auto px-4 md:px-8 lg:px-0 pb-20 md:pb-[100px] lg:pb-[139px]"
           >
             {/* Section Header */}
-            <div className="flex items-center justify-between mb-10 md:mb-[60px] lg:mb-20">
+            <div className="flex items-center justify-between gap-4 mb-5 md:mb-6">
               <h2 id="projects-heading" className="heading-xl text-white">
                 {t.projects.sectionTitle}
               </h2>
               <button
                 type="button"
                 onClick={scrollToContact}
-                className="btn-underline"
+                className="btn-underline shrink-0"
               >
                 {t.projects.contactBtn}
               </button>
             </div>
+
+            {/* Honest framing for challenge-based work */}
+            <p className="body-l text-[#D9D9D9] max-w-[760px] mb-10 md:mb-[60px] lg:mb-20">
+              {t.projects.intro}
+            </p>
 
             {/* Projects 2-Column Grid */}
             <ProjectsList
@@ -150,6 +134,7 @@ export default function App() {
               viewCodeText={t.projects.viewCode}
               liveDemoLabel={t.projects.liveDemoLabel}
               githubLabel={t.projects.githubLabel}
+              challengeBadge={t.projects.challengeBadge}
               liveSiteTooltip={t.projects.liveSiteTooltip}
               githubTooltip={t.projects.githubTooltip}
               onOpenModal={openProjectModal}

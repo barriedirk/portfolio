@@ -13,6 +13,7 @@ export interface ProjectCardProps {
   viewCodeText: string;
   liveDemoLabel: string;
   githubLabel: string;
+  challengeBadge: string;
   liveSiteTooltip: string;
   githubTooltip: string;
   onOpenModal: (project: TranslatedProject, mode: "preview" | "code") => void;
@@ -28,6 +29,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   viewCodeText,
   liveDemoLabel,
   githubLabel,
+  challengeBadge,
   liveSiteTooltip,
   githubTooltip,
   onOpenModal,
@@ -42,6 +44,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover transition-transform duration-200 ease-out lg:group-hover:scale-[1.02]"
         />
+
+        {/* Honest source label: every item is a self-directed challenge */}
+        <span className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 text-[10px] md:text-[11px] font-bold uppercase tracking-[1.2px] leading-none text-[#4EE1A0] bg-[#151515]/85 border border-[#4EE1A0]/40 backdrop-blur-sm">
+          {challengeBadge}
+        </span>
 
         {/* Desktop Hover / Focus-Within Overlay */}
         <div className="hidden lg:flex absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 flex-col items-center justify-center gap-12">

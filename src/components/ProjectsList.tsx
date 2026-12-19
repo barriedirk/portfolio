@@ -13,6 +13,7 @@ export interface ProjectsListProps {
   viewCodeText: string;
   liveDemoLabel: string;
   githubLabel: string;
+  challengeBadge: string;
   liveSiteTooltip: string;
   githubTooltip: string;
   onOpenModal: (project: TranslatedProject, mode: "preview" | "code") => void;
@@ -28,6 +29,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
   viewCodeText,
   liveDemoLabel,
   githubLabel,
+  challengeBadge,
   liveSiteTooltip,
   githubTooltip,
   onOpenModal,
@@ -42,6 +44,7 @@ export const ProjectsList: React.FC<ProjectsListProps> = ({
           viewCodeText={viewCodeText}
           liveDemoLabel={liveDemoLabel}
           githubLabel={githubLabel}
+          challengeBadge={challengeBadge}
           liveSiteTooltip={liveSiteTooltip}
           githubTooltip={githubTooltip}
           onOpenModal={onOpenModal}
