@@ -14,8 +14,43 @@
     font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #151515;
     color: #FFFFFF;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+}
+
+/* Native modal dialogs: keep scroll gestures from chaining to the page behind.
+   ::backdrop must be a (non-scrollable) scroll container for overscroll-behavior to apply. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.project-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.design-system-dialog::backdrop {
+  background-color: #151515;
 }
 
 /* Custom typography classes matching Design System.png */

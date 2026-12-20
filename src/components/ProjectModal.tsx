@@ -18,9 +18,7 @@ export function ProjectModal({
   const [activeTab, setActiveTab] = useState<"preview" | "code">(initialMode);
   const [copied, setCopied] = useState(false);
 
-  const modalRef = useRef<HTMLDivElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const triggerElementRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const previewTabRef = useRef<HTMLButtonElement | null>(null);
   const codeTabRef = useRef<HTMLButtonElement | null>(null);
 
@@ -30,79 +28,60 @@ export function ProjectModal({
     setCopied(false);
   }, [project, initialMode]);
 
-  // Capture triggering element & restore focus on unmount
+  // Open as a native modal dialog and move initial focus to the active tab.
+  // Focus containment, Esc/back-gesture dismissal and focus restoration are native.
   useEffect(() => {
-    if (project) {
-      triggerElementRef.current = document.activeElement as HTMLElement | null;
-      // Initial focus onto the active tab button or close button
-      requestAnimationFrame(() => {
-        if (initialMode === "code") {
-          codeTabRef.current?.focus();
-        } else {
-          previewTabRef.current?.focus();
-        }
-      });
+    if (!project) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    dialog.setAttribute("closedby", "any");
+    if (!dialog.open) dialog.showModal();
+
+    const frame = requestAnimationFrame(() => {
+      if (initialMode === "code") {
+        codeTabRef.current?.focus();
+      } else {
+        previewTabRef.current?.focus();
+      }
+    });
+
+    // Safari fallback: light dismiss on backdrop click when `closedby` is unsupported.
+    const supportsClosedBy = "closedBy" in HTMLDialogElement.prototype;
+    const isOutside = (event: PointerEvent) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    let pressedOutside = false;
+    const handlePointerDown = (event: PointerEvent) => {
+      pressedOutside = isOutside(event);
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      if (pressedOutside && isOutside(event)) dialog.close();
+      pressedOutside = false;
+    };
+    if (!supportsClosedBy) {
+      dialog.addEventListener("pointerdown", handlePointerDown);
+      dialog.addEventListener("pointerup", handlePointerUp);
     }
 
     return () => {
-      triggerElementRef.current?.focus();
+      cancelAnimationFrame(frame);
+      if (!supportsClosedBy) {
+        dialog.removeEventListener("pointerdown", handlePointerDown);
+        dialog.removeEventListener("pointerup", handlePointerUp);
+      }
     };
   }, [project, initialMode]);
 
-  // Lock body scroll while modal is mounted
-  useEffect(() => {
-    if (!project) return;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [project]);
-
-  // Escape key and Tab focus trap
-  useEffect(() => {
-    if (!project) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onClose();
-        return;
-      }
-
-      if (e.key === "Tab") {
-        const modal = modalRef.current;
-        if (!modal) return;
-
-        const focusable = modal.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        );
-
-        if (focusable.length === 0) return;
-
-        const firstElement = focusable[0];
-        const lastElement = focusable[focusable.length - 1];
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [project, onClose]);
-
   if (!project) return null;
+
+  const closeDialog = () => dialogRef.current?.close();
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(project.codeSnippet);
@@ -124,22 +103,16 @@ export function ProjectModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 md:p-8 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="project-dialog m-auto w-[calc(100vw-2rem)] max-w-4xl bg-transparent p-0 text-white"
       aria-labelledby="modal-project-title"
-      onClick={onClose}
+      onClose={onClose}
     >
-      <div
-        ref={modalRef}
-        className="relative w-full max-w-4xl bg-[#242424] border border-white/15 text-white overflow-hidden max-h-[90vh] flex flex-col shadow-2xl focus:outline-none"
-        tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative w-full max-h-[90dvh] bg-[#242424] border border-white/15 text-white overflow-hidden flex flex-col shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/15 bg-[#151515]">
-          <div>
+        <div className="flex flex-col gap-4 px-4 py-4 border-b border-white/15 bg-[#151515] sm:flex-row sm:items-start sm:justify-between sm:px-6 sm:py-5">
+          <div className="min-w-0">
             <span className="inline-block mb-1.5 text-[10px] md:text-[11px] font-bold uppercase tracking-[1.4px] leading-none text-[#4EE1A0]">
               {t.challengeBadge}
             </span>
@@ -151,7 +124,7 @@ export function ProjectModal({
             </h2>
             <ul
               aria-label="Technologies used"
-              className="flex items-center gap-4 mt-1 text-sm text-[#D9D9D9] font-medium list-none p-0"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm text-[#D9D9D9] font-medium list-none p-0"
             >
               {project.tags.map((tag, idx) => (
                 <li key={tag} className="flex items-center gap-4">
@@ -164,7 +137,7 @@ export function ProjectModal({
             </ul>
           </div>
 
-          <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
+          <div className="flex items-center gap-3 sm:gap-4 md:gap-6 flex-wrap sm:justify-end">
             {/* External Links with Accessible Tooltips */}
             <div className="flex items-center gap-2 border-r border-white/15 pr-4">
               {/* Live Site Link */}
@@ -265,9 +238,8 @@ export function ProjectModal({
             </div>
 
             <button
-              ref={closeBtnRef}
               type="button"
-              onClick={onClose}
+              onClick={closeDialog}
               aria-label={t.closeModal}
               className="w-10 h-10 flex items-center justify-center text-white hover:text-[#4EE1A0] focus-visible:text-[#4EE1A0] transition-colors text-2xl font-bold cursor-pointer rounded-sm"
             >
@@ -277,7 +249,7 @@ export function ProjectModal({
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 md:p-8 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-6 md:p-8 overflow-y-auto overscroll-contain space-y-6 min-h-0 flex-1">
           {activeTab === "preview" ? (
             <div
               id="panel-preview"
@@ -390,7 +362,7 @@ export function ProjectModal({
                     </button>
                     <button
                       type="button"
-                      onClick={onClose}
+                      onClick={closeDialog}
                       className="btn-underline"
                     >
                       {t.backToPortfolio}
@@ -407,8 +379,8 @@ export function ProjectModal({
               tabIndex={0}
               className="space-y-6 focus:outline-none"
             >
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
                   <h3 className="text-sm font-bold tracking-[2px] uppercase text-[#4EE1A0]">
                     {t.coreSnippet}
                   </h3>
@@ -416,7 +388,7 @@ export function ProjectModal({
                     {t.snippetSubtitle(project.title)}
                   </p>
                 </div>
-                <div className="flex items-center gap-6">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                   {/* GitHub Repo Link in Code Tab */}
                   <div className="relative group/tooltip inline-flex items-center">
                     <a
@@ -480,6 +452,6 @@ export function ProjectModal({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

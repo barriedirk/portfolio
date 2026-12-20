@@ -1,3 +1,4 @@
+import { assetUrl } from "../utils/assetUrl";
 export interface ProjectItem {
   id: string;
   title: string;
@@ -10,14 +11,14 @@ export interface ProjectItem {
   codeSnippet: string;
 }
 
-export const HERO_PORTRAIT_IMAGE = "/images/barrie_freyre_portrait.jpg";
+export const HERO_PORTRAIT_IMAGE = assetUrl("/images/barrie_freyre_portrait.jpg");
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "color-palette-generator",
     title: "COLOR PALETTE GENERATOR",
     tags: ["REACT", "ACCESSIBILITY", "VITE", "STORYBOOK"],
-    image: "/images/project_color_palette_generator.jpg",
+    image: assetUrl("/images/project_color_palette_generator.jpg"),
     summary:
       "Five-swatch paintbox generator with random, monochrome, analogous, complementary and triadic modes, per-colour locking, undo/redo history and one-click export to CSS variables, hex codes, Tailwind v4 themes, shareable links and 50–950 tint scales.",
     highlights: [
@@ -53,7 +54,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "link-sharing-app",
     title: "LINK-SHARING APP",
     tags: ["REACT", "EXPRESS", "POSTGRESQL", "NX"],
-    image: "/images/project_link_sharing_app.jpg",
+    image: assetUrl("/images/project_link_sharing_app.jpg"),
     summary:
       "Full-stack link-sharing platform built in an Nx monorepo featuring real-time live preview mockups, drag-and-drop link reordering, JWT authentication, and PostgreSQL persistence.",
     highlights: [
@@ -79,7 +80,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "kanban-task-management",
     title: "KANBAN TASK MANAGEMENT",
     tags: ["NEXT.JS", "STRAPI", "ZUSTAND", "REACT HOOK FORM"],
-    image: "/images/project_kanban_task_management_web_app.jpg",
+    image: assetUrl("/images/project_kanban_task_management_web_app.jpg"),
     summary:
       "Fully responsive multi-board Kanban application with Strapi headless CMS backend, Zustand state management, subtask completion tracking, and dark/light themes.",
     highlights: [
@@ -106,7 +107,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "audiophile-ecommerce",
     title: "AUDIOPHILE E-COMMERCE",
     tags: ["NEXT.JS", "REACT", "TAILWIND CSS", "STORYBOOK"],
-    image: "/images/project_audiophile_ecommerce_website.jpg",
+    image: assetUrl("/images/project_audiophile_ecommerce_website.jpg"),
     summary:
       "High-end multi-page audio gear e-commerce store built with Next.js, Tailwind CSS, persistent shopping cart drawer, and isolated UI component development in Storybook.",
     highlights: [
@@ -135,7 +136,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "currency-converter",
     title: "FOREIGN EXCHANGE CONVERTER",
     tags: ["NEXT.JS", "REACT", "ZUSTAND", "TAILWIND CSS"],
-    image: "/images/project_foreign_exchange_currency_converter.jpg",
+    image: assetUrl("/images/project_foreign_exchange_currency_converter.jpg"),
     summary:
       "Modern multi-currency exchange rate application with internationalization (i18n), real-time conversion calculator, historical rate charts, and Zustand state caching.",
     highlights: [
@@ -157,7 +158,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     id: "galleria-slideshow",
     title: "GALLERIA SLIDESHOW SITE",
     tags: ["ASTRO", "TAILWIND CSS", "TYPESCRIPT"],
-    image: "/images/project_art_gallery.jpg",
+    image: assetUrl("/images/project_art_gallery.jpg"),
     summary:
       "High-performance editorial masonry art gallery built with Astro and Tailwind CSS, featuring an automated fullscreen slideshow player and interactive painting lightbox.",
     highlights: [
@@ -189,7 +190,7 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
     id: "pomodoro-app",
     title: "POMODORO APP",
     tags: ["ASTRO", "TAILWIND CSS", "TYPESCRIPT"],
-    image: "/images/project_pomodoro.jpg",
+    image: assetUrl("/images/project_pomodoro.jpg"),
     summary:
       "Customizable Pomodoro productivity timer built in Astro and Tailwind CSS with configurable intervals (pomodoro, short break, long break), circular SVG timer, and theme customization.",
     highlights: [
@@ -211,7 +212,7 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
     id: "entertainment-web-app",
     title: "ENTERTAINMENT WEB APP",
     tags: ["REACT", "REDUX", "TAILWIND CSS", "REACT ROUTER"],
-    image: "/images/project_entertainment_web_app.jpg",
+    image: assetUrl("/images/project_entertainment_web_app.jpg"),
     summary:
       "Multi-page streaming catalog entertainment app built with React and Redux, featuring real-time debounced title search across movies & TV series, category filtering, and bookmarked media lists.",
     highlights: [
@@ -241,7 +242,7 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
     id: "memory-game",
     title: "MEMORY GAME",
     tags: ["ANGULAR", "NGRX", "RXJS", "SCSS"],
-    image: "/images/project_memory_game.jpg",
+    image: assetUrl("/images/project_memory_game.jpg"),
     summary:
       "Feature-packed memory matching game built in Angular with NgRx state management, RxJS streams, configurable grid sizes (4x4, 6x6), icon or number tokens, and 1 to 4 multiplayer turn tracking.",
     highlights: [
@@ -272,7 +273,7 @@ export class MemoryBoardComponent {
     id: "space-tourism-website",
     title: "SPACE TOURISM WEBSITE",
     tags: ["ASTRO", "TAILWIND CSS"],
-    image: "/images/project_space_tourism_multi_page_website.jpg",
+    image: assetUrl("/images/project_space_tourism_multi_page_website.jpg"),
     summary:
       "Immersive multi-page astronomy and space tourism web experience with interactive tabs for destinations, crew members, and space flight launch technologies.",
     highlights: [
@@ -306,7 +307,7 @@ const { destination = destinations[0] } = Astro.props;
     id: "tic-tac-toe-game",
     title: "TIC TAC TOE GAME",
     tags: ["JAVASCRIPT", "CSS", "LOCALSTORAGE"],
-    image: "/images/project_tic_tac_toe_game.jpg",
+    image: assetUrl("/images/project_tic_tac_toe_game.jpg"),
     summary:
       "Classic Tic-Tac-Toe game created with pure vanilla JavaScript and CSS, featuring a Redux-inspired unidirectional state manager, invincible Minimax AI CPU mode, and local score persistence.",
     highlights: [
@@ -341,7 +342,7 @@ const { destination = destinations[0] } = Astro.props;
     id: "loopstudios-landing-page",
     title: "LOOPSTUDIOS LANDING PAGE",
     tags: ["SASS", "HTML5", "JAVASCRIPT"],
-    image: "/images/project_loopstudios_landing_page.jpg",
+    image: assetUrl("/images/project_loopstudios_landing_page.jpg"),
     summary:
       "Responsive landing page for a virtual-reality studio built with semantic HTML, a modular 7-1 Sass architecture and vanilla JavaScript, featuring a full-bleed neon hero, an overlapping intro composition, a CSS Grid creations gallery and an accessible mobile navigation toggle.",
     highlights: [
@@ -373,7 +374,7 @@ const { destination = destinations[0] } = Astro.props;
     id: "body-mass-index-calculator",
     title: "BODY MASS INDEX CALCULATOR",
     tags: ["JAVASCRIPT", "CSS", "HTML5"],
-    image: "/images/project_body_mass_index_calculator.jpg",
+    image: assetUrl("/images/project_body_mass_index_calculator.jpg"),
     summary:
       "Responsive BMI calculator built with vanilla JavaScript and CSS, offering metric and imperial units, live BMI results with weight classification and healthy weight ranges, and a design-faithful tips and limitations layout.",
     highlights: [
@@ -410,7 +411,7 @@ export const calculateMetricBMI = ({ heightCm, weightKg }) => {
     id: "news-homepage",
     title: "NEWS HOMEPAGE",
     tags: ["HTML5", "CSS", "CSS GRID", "ACCESSIBILITY"],
-    image: "/images/project_news_homepage.jpg",
+    image: assetUrl("/images/project_news_homepage.jpg"),
     summary:
       "Zero-JavaScript news homepage built with semantic HTML and hand-crafted CSS, featuring a three-column CSS Grid layout with named grid areas, a CSS-only checkbox-driven mobile menu with overlay, and accessible skip-link and screen-reader utilities.",
     highlights: [

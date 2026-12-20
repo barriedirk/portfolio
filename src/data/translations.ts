@@ -1,3 +1,4 @@
+import { assetUrl } from "../utils/assetUrl";
 import { PROJECTS_DATA } from "./projects";
 
 export type Language = "en" | "es";
@@ -59,8 +60,11 @@ export interface Translations {
   projects: {
     sectionTitle: string;
     intro: string;
+    allTitle: string;
+    allIntro: (count: number) => string;
+    pageTitle: string;
+    viewAllBtn: (count: number) => string;
     challengeBadge: string;
-    contactBtn: string;
     viewProject: string;
     viewCode: string;
     tabDetails: string;
@@ -155,7 +159,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
       cvBtn: "DOWNLOAD CV",
       cvAria: "Download Barrie Freyre’s CV in English (PDF)",
-      cvHref: "/cv/barrie-freyre-cv-en.pdf",
+      cvHref: assetUrl("/cv/barrie-freyre-cv-en.pdf"),
     },
     experience: {
       sectionTitle: "Experience",
@@ -214,8 +218,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       sectionTitle: "Challenges & builds",
       intro:
         "Self-directed Frontend Mentor challenges. The brief and visual design come from the challenge; the architecture, implementation, accessibility and technical decisions are mine. Production work for companies is described under Experience and in my CV.",
+      allTitle: "All challenges & builds",
+      allIntro: (count) =>
+        `The full archive: ${count} self-directed Frontend Mentor challenges. The brief and visual design come from each challenge; the architecture, implementation, accessibility and technical decisions are mine.`,
+      pageTitle: "Challenges & builds — Barrie Freyre",
+      viewAllBtn: (count) => `VIEW ALL ${count} CHALLENGES`,
       challengeBadge: "FRONTEND MENTOR CHALLENGE",
-      contactBtn: "CONTACT ME",
       viewProject: "VIEW PROJECT",
       viewCode: "VIEW CODE",
       tabDetails: "DETAILS",
@@ -314,7 +322,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       ],
       cvBtn: "DESCARGAR CV",
       cvAria: "Descargar el CV de Barrie Freyre en español (PDF)",
-      cvHref: "/cv/barrie-freyre-cv-es.pdf",
+      cvHref: assetUrl("/cv/barrie-freyre-cv-es.pdf"),
     },
     experience: {
       sectionTitle: "Experiencia",
@@ -374,8 +382,12 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       sectionTitle: "Retos y desarrollos",
       intro:
         "Retos de Frontend Mentor resueltos por mi cuenta. El brief y el diseño visual vienen del reto; la arquitectura, la implementación, la accesibilidad y las decisiones técnicas son mías. El trabajo de producción para empresas está descrito en Experiencia y en mi CV.",
+      allTitle: "Todos los retos y desarrollos",
+      allIntro: (count) =>
+        `El archivo completo: ${count} retos de Frontend Mentor resueltos por mi cuenta. El brief y el diseño visual vienen de cada reto; la arquitectura, la implementación, la accesibilidad y las decisiones técnicas son mías.`,
+      pageTitle: "Retos y desarrollos — Barrie Freyre",
+      viewAllBtn: (count) => `VER LOS ${count} RETOS`,
       challengeBadge: "RETO DE FRONTEND MENTOR",
-      contactBtn: "CONTÁCTAME",
       viewProject: "VER PROYECTO",
       viewCode: "VER CÓDIGO",
       tabDetails: "DETALLES",
@@ -401,7 +413,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           id: "color-palette-generator",
           title: "GENERADOR DE PALETAS DE COLOR",
           tags: ["REACT", "ACCESSIBILITY", "VITE", "STORYBOOK"],
-          image: "/images/project_color_palette_generator.jpg",
+          image: assetUrl("/images/project_color_palette_generator.jpg"),
           summary:
             "Generador paintbox de cinco colores con modos aleatorio, monocromático, análogo, complementario y triádico, bloqueo por color, historial de deshacer y rehacer, y exportación en un clic a variables CSS, códigos hex, temas de Tailwind v4, enlaces compartibles y escalas de tonos 50–950.",
           highlights: [
@@ -437,7 +449,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           id: "link-sharing-app",
           title: "LINK-SHARING APP",
           tags: ["REACT", "EXPRESS", "POSTGRESQL", "NX"],
-          image: "/images/project_link_sharing_app.jpg",
+          image: assetUrl("/images/project_link_sharing_app.jpg"),
           summary:
             "Plataforma full-stack para compartir enlaces construida en un monorepositorio Nx, con vista previa interactiva en dispositivo móvil en tiempo real, reordenamiento drag-and-drop, autenticación JWT y persistencia en PostgreSQL.",
           highlights: [
@@ -463,7 +475,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           id: "kanban-task-management",
           title: "GESTIÓN DE TAREAS KANBAN",
           tags: ["NEXT.JS", "STRAPI", "ZUSTAND", "REACT HOOK FORM"],
-          image: "/images/project_kanban_task_management_web_app.jpg",
+          image: assetUrl("/images/project_kanban_task_management_web_app.jpg"),
           summary:
             "Aplicación Kanban responsiva con múltiples tableros conectada a un CMS headless Strapi, gestión de estado reactiva con Zustand, seguimiento de subtareas y temas claro/oscuro.",
           highlights: [
@@ -490,7 +502,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           id: "audiophile-ecommerce",
           title: "TIENDA E-COMMERCE AUDIOPHILE",
           tags: ["NEXT.JS", "REACT", "TAILWIND CSS", "STORYBOOK"],
-          image: "/images/project_audiophile_ecommerce_website.jpg",
+          image: assetUrl("/images/project_audiophile_ecommerce_website.jpg"),
           summary:
             "Tienda e-commerce multi-página para equipos de audio de alta fidelidad construida con Next.js, Tailwind CSS, carrito de compras persistente y catálogo de componentes en Storybook.",
           highlights: [
@@ -519,7 +531,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           id: "currency-converter",
           title: "CONVERSOR DE DIVISAS",
           tags: ["NEXT.JS", "REACT", "ZUSTAND", "TAILWIND CSS"],
-          image: "/images/project_foreign_exchange_currency_converter.jpg",
+          image: assetUrl("/images/project_foreign_exchange_currency_converter.jpg"),
           summary:
             "Aplicación moderna de cambio de divisas con soporte de internacionalización (i18n), calculadora de conversión en tiempo real, gráficos de tasas históricas y caché de estado con Zustand.",
           highlights: [
@@ -542,7 +554,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
           id: "galleria-slideshow",
           title: "GALERÍA DE ARTE SLIDESHOW",
           tags: ["ASTRO", "TAILWIND CSS", "TYPESCRIPT"],
-          image: "/images/project_art_gallery.jpg",
+          image: assetUrl("/images/project_art_gallery.jpg"),
           summary:
             "Galería de arte editorial con diseño Masonry de alto rendimiento construida con Astro y Tailwind CSS, con reproductor de diapositivas a pantalla completa y visor modal lightbox.",
           highlights: [
@@ -574,7 +586,7 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
           id: "pomodoro-app",
           title: "APLICACIÓN POMODORO",
           tags: ["ASTRO", "TAILWIND CSS", "TYPESCRIPT"],
-          image: "/images/project_pomodoro.jpg",
+          image: assetUrl("/images/project_pomodoro.jpg"),
           summary:
             "Temporizador de productividad Pomodoro personalizable en Astro y Tailwind CSS con intervalos configurables, reloj circular SVG con cuenta regresiva y personalización de temas y fuentes.",
           highlights: [
@@ -596,7 +608,7 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
           id: "entertainment-web-app",
           title: "APP WEB DE ENTRETENIMIENTO",
           tags: ["REACT", "REDUX", "TAILWIND CSS", "REACT ROUTER"],
-          image: "/images/project_entertainment_web_app.jpg",
+          image: assetUrl("/images/project_entertainment_web_app.jpg"),
           summary:
             "Aplicación de catálogo de streaming y entretenimiento con React y Redux, búsqueda instantánea en tiempo real entre películas y series, filtros por categorías y gestión de marcadores guardados.",
           highlights: [
@@ -626,7 +638,7 @@ const progressPercentage = ((currentSlideIndex + 1) / paintings.length) * 100;
           id: "memory-game",
           title: "JUEGO DE MEMORIA",
           tags: ["ANGULAR", "NGRX", "RXJS", "SCSS"],
-          image: "/images/project_memory_game.jpg",
+          image: assetUrl("/images/project_memory_game.jpg"),
           summary:
             "Juego de memoria interactivo desarrollado en Angular con gestión de estado en NgRx y flujos RxJS, tableros configurables (4x4 y 6x6), fichas de números o iconos y modo multijugador de 1 a 4 personas.",
           highlights: [
@@ -657,7 +669,7 @@ export class MemoryBoardComponent {
           id: "space-tourism-website",
           title: "SITIO WEB TURISMO ESPACIAL",
           tags: ["ASTRO", "TAILWIND CSS"],
-          image: "/images/project_space_tourism_multi_page_website.jpg",
+          image: assetUrl("/images/project_space_tourism_multi_page_website.jpg"),
           summary:
             "Experiencia web inmersiva de turismo espacial y astronomía de múltiples páginas con pestañas interactivas para destinos planetarios, tripulación y tecnologías de lanzamiento.",
           highlights: [
@@ -691,7 +703,7 @@ const { destination = destinations[0] } = Astro.props;
           id: "tic-tac-toe-game",
           title: "JUEGO TRES EN LÍNEA (TIC TAC TOE)",
           tags: ["JAVASCRIPT", "CSS", "LOCALSTORAGE"],
-          image: "/images/project_tic_tac_toe_game.jpg",
+          image: assetUrl("/images/project_tic_tac_toe_game.jpg"),
           summary:
             "Juego clásico de Tres en Línea desarrollado con Vanilla JavaScript y CSS, con gestión de estado unidireccional inspirada en Redux, modo CPU con algoritmo Minimax invencible y persistencia local de puntuaciones.",
           highlights: [
@@ -726,7 +738,7 @@ const { destination = destinations[0] } = Astro.props;
           id: "loopstudios-landing-page",
           title: "LANDING PAGE DE LOOPSTUDIOS",
           tags: ["SASS", "HTML5", "JAVASCRIPT"],
-          image: "/images/project_loopstudios_landing_page.jpg",
+          image: assetUrl("/images/project_loopstudios_landing_page.jpg"),
           summary:
             "Landing page responsiva para un estudio de realidad virtual construida con HTML semántico, arquitectura Sass modular 7-1 y JavaScript vanilla, con un hero a sangre de neón, una composición superpuesta de la intro, galería de creaciones en CSS Grid y menú móvil accesible.",
           highlights: [
@@ -758,7 +770,7 @@ const { destination = destinations[0] } = Astro.props;
           id: "body-mass-index-calculator",
           title: "CALCULADORA DE ÍNDICE DE MASA CORPORAL (IMC)",
           tags: ["JAVASCRIPT", "CSS", "HTML5"],
-          image: "/images/project_body_mass_index_calculator.jpg",
+          image: assetUrl("/images/project_body_mass_index_calculator.jpg"),
           summary:
             "Calculadora de IMC responsiva construida con JavaScript vanilla y CSS, con selección de unidades métricas e imperiales, resultado en vivo con clasificación de peso y rango de peso saludable, y secciones fieles al diseño sobre hábitos y limitaciones del IMC.",
           highlights: [
@@ -795,7 +807,7 @@ export const calculateMetricBMI = ({ heightCm, weightKg }) => {
           id: "news-homepage",
           title: "PÁGINA DE INICIO DE NOTICIAS",
           tags: ["HTML5", "CSS", "CSS GRID", "ACCESSIBILITY"],
-          image: "/images/project_news_homepage.jpg",
+          image: assetUrl("/images/project_news_homepage.jpg"),
           summary:
             "Página de inicio de noticias sin JavaScript construida con HTML semántico y CSS artesanal, con un layout de tres columnas en CSS Grid usando áreas nombradas, un menú móvil solo con CSS activado por checkbox y overlay, y enlace de salto y utilidades de accesibilidad.",
           highlights: [

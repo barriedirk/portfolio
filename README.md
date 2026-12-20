@@ -5,8 +5,8 @@ My personal portfolio of projects. It showcases the front-end applications I've 
 ## Features
 
 - **Bilingual EN / ES** — instant language switch with full translations for every section, project description and highlight.
-- **Project showcase** — each card opens a modal with a **Details** tab (overview, highlights, live demo and GitHub links) and an **Implementation** tab with a real, copyable code snippet.
-- **Accessible by design** — semantic landmarks, skip-to-content link, keyboard-navigable tabs, focus-trapped modals, ARIA tooltips and visible focus states.
+- **Project showcase** — the home page features 6 selected projects and links to `#/projects`, the full archive of all 14 challenges. Each card opens a modal with a **Details** tab (overview, highlights, live demo and GitHub links) and an **Implementation** tab with a real, copyable code snippet.
+- **Accessible by design** — semantic landmarks, skip-to-content link, keyboard-navigable tabs, native `<dialog>` modals (focus containment and restoration handled by the browser), ARIA tooltips and visible focus states.
 - **Contact form** — client-side validation with inline errors and a real submission through [Web3Forms](https://web3forms.com/).
 - **Design system page** — a small reference of the portfolio's own colors, typography and interactive elements.
 - **Responsive** — layouts for mobile, tablet and desktop.
@@ -65,6 +65,13 @@ pnpm preview
 ```
 
 No environment variables are required to run the portfolio locally.
+
+## Routes & deployment
+
+- `#/` — home: hero, About, Experience, 6 featured challenges and contact.
+- `#/projects` — full archive of all challenges.
+
+Routing is hash-based, so it works on GitHub Pages project sites without server-side SPA rewrites. The production build uses `base: "/portfolio/"` (see `vite.config.ts`) to match `https://barriedirk.github.io/portfolio/`; public assets are resolved through `src/utils/assetUrl.ts` using that base. For local development (`pnpm dev`) the base is `/`.
 
 ## Project structure
 

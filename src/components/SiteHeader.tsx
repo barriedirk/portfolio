@@ -15,6 +15,8 @@ interface SiteHeaderProps {
   opensInNewTab: string;
   lang: Language;
   setLang: (lang: Language) => void;
+  homeHref?: string;
+  onHomeClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 /**
@@ -27,11 +29,14 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   opensInNewTab,
   lang,
   setLang,
+  homeHref = "#top",
+  onHomeClick,
 }) => {
   return (
     <header className="relative z-30 max-w-[1110px] mx-auto px-4 md:px-8 lg:px-0 pt-5 md:pt-[29px] lg:pt-[39px] flex flex-col md:flex-row items-center justify-between gap-5">
       <a
-        href="#top"
+        href={homeHref}
+        onClick={onHomeClick}
         className="text-[24px] md:text-[32px] leading-[32px] font-bold tracking-[-0.33px] md:tracking-[-0.44px] text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#4EE1A0] focus-visible:outline-offset-4 rounded-sm"
       >
         {logo}

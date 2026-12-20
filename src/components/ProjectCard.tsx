@@ -135,7 +135,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       {/* Project Tech Tags List */}
       <ul
         aria-label={`Technologies used in ${project.title}`}
-        className="flex items-center gap-[18px] mt-[7px] text-[18px] leading-[28px] font-medium text-[#D9D9D9] uppercase list-none p-0"
+        className="flex flex-wrap items-center gap-x-[18px] gap-y-2 mt-[7px] text-[18px] leading-[28px] font-medium text-[#D9D9D9] uppercase list-none p-0"
       >
         {project.tags.map((tag) => (
           <li key={tag}>{tag}</li>

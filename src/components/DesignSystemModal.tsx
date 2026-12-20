@@ -17,94 +17,73 @@ const COLOR_SWATCHES = [
 ];
 
 export function DesignSystemModal({ isOpen, t, onClose }: DesignSystemModalProps) {
-  const modalRef = useRef<HTMLDivElement | null>(null);
-  const triggerRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const backBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  // Focus preservation and restoration
+  // Open as a native modal dialog and focus the back control.
+  // Focus containment, Esc/back-gesture dismissal and focus restoration are native.
   useEffect(() => {
-    if (isOpen) {
-      triggerRef.current = document.activeElement as HTMLElement | null;
-      requestAnimationFrame(() => {
-        backBtnRef.current?.focus();
-      });
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    dialog.setAttribute("closedby", "any");
+    if (!dialog.open) dialog.showModal();
+
+    const frame = requestAnimationFrame(() => {
+      backBtnRef.current?.focus();
+    });
+
+    // Safari fallback: light dismiss on backdrop click when `closedby` is unsupported.
+    const supportsClosedBy = "closedBy" in HTMLDialogElement.prototype;
+    const isOutside = (event: PointerEvent) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    let pressedOutside = false;
+    const handlePointerDown = (event: PointerEvent) => {
+      pressedOutside = isOutside(event);
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      if (pressedOutside && isOutside(event)) dialog.close();
+      pressedOutside = false;
+    };
+    if (!supportsClosedBy) {
+      dialog.addEventListener("pointerdown", handlePointerDown);
+      dialog.addEventListener("pointerup", handlePointerUp);
     }
 
     return () => {
-      triggerRef.current?.focus();
-    };
-  }, [isOpen]);
-
-  // Lock body scroll
-  useEffect(() => {
-    if (!isOpen) return;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [isOpen]);
-
-  // Escape listener and focus trap
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onClose();
-        return;
-      }
-
-      if (e.key === 'Tab') {
-        const modal = modalRef.current;
-        if (!modal) return;
-
-        const focusable = modal.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-
-        if (focusable.length === 0) return;
-
-        const firstElement = focusable[0];
-        const lastElement = focusable[focusable.length - 1];
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
-        }
+      cancelAnimationFrame(frame);
+      if (!supportsClosedBy) {
+        dialog.removeEventListener("pointerdown", handlePointerDown);
+        dialog.removeEventListener("pointerup", handlePointerUp);
       }
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
+  const closeDialog = () => dialogRef.current?.close();
+
   return (
-    <div
-      ref={modalRef}
-      className="fixed inset-0 z-50 bg-[#151515] overflow-y-auto text-white focus:outline-none"
-      tabIndex={-1}
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="design-system-dialog fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-[#151515] p-0 text-white"
       aria-labelledby="design-system-title"
+      onClose={onClose}
     >
       <div className="relative max-w-[1110px] mx-auto px-4 md:px-8 py-12 md:py-20">
         <PatternRings className="absolute -right-40 top-8 opacity-80" />
 
         {/* Header */}
-        <div className="flex items-start justify-between mb-16 md:mb-24 relative z-10">
-          <div>
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between mb-16 md:mb-24 relative z-10">
+          <div className="min-w-0">
             <h1
               id="design-system-title"
               className="text-[28px] leading-[32px] font-bold tracking-[-0.4px] text-white"
@@ -119,8 +98,8 @@ export function DesignSystemModal({ isOpen, t, onClose }: DesignSystemModalProps
           <button
             ref={backBtnRef}
             type="button"
-            onClick={onClose}
-            className="btn-underline"
+            onClick={closeDialog}
+            className="btn-underline shrink-0"
           >
             {t.backBtn}
           </button>
@@ -267,6 +246,6 @@ export function DesignSystemModal({ isOpen, t, onClose }: DesignSystemModalProps
           </div>
         </section>
       </div>
-    </div>
+    </dialog>
   );
 }

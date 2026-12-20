@@ -3,8 +3,11 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
   return {
+    // GitHub Pages project site: https://barriedirk.github.io/portfolio/
+    // Production build and preview use the project subpath; dev stays at "/".
+    base: mode === "production" ? "/portfolio/" : "/",
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
