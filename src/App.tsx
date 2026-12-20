@@ -155,6 +155,8 @@ export default function App() {
           opensInNewTab={t.header.opensInNewTab}
           lang={lang}
           setLang={setLang}
+          cvHref={t.about.cvHref}
+          cvAria={t.about.cvAria}
           homeHref={homeHref}
           onHomeClick={handleHomeClick}
         />
@@ -169,7 +171,15 @@ export default function App() {
             />
           ) : (
             <>
-              <HeroSection t={t.hero} onContactClick={scrollToContact} />
+              <HeroSection
+                t={t.hero}
+                cv={{
+                  href: t.about.cvHref,
+                  label: t.about.cvBtn,
+                  ariaLabel: t.about.cvAria,
+                }}
+                onContactClick={scrollToContact}
+              />
 
               {/* ABOUT SECTION */}
               <AboutSection t={t.about} />

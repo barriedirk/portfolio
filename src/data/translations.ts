@@ -30,6 +30,7 @@ export interface Translations {
     name: string;
     dot: string;
     bio: string;
+    openTo: string;
     contactBtn: string;
     portraitAlt: string;
   };
@@ -140,22 +141,31 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       imPrefix: "I’m ",
       name: "Barrie Freyre",
       dot: ".",
-      bio: "Based in Peru, I’m a front-end developer passionate about building accessible web apps that users love.",
+      bio: "Based in Peru, I’m a software engineer with 15+ years helping teams build and modernize SaaS and B2B web products. I turn complex business rules into accessible, maintainable interfaces that hold up in production.",
+      openTo: "Open to remote Senior Frontend / Software Engineer roles.",
       contactBtn: "CONTACT ME",
       portraitAlt: "Barrie Freyre portrait",
     },
     about: {
       sectionTitle: "About me",
       paragraphs: [
-        "I’m a software engineer based in Lima, Peru, with more than 15 years designing, building and maintaining web applications for SaaS platforms, B2B products and enterprise systems.",
-        "Most of my career has been on the frontend — Angular, React and TypeScript — complemented by REST and SOAP integrations, legacy modernization and production support. I care about accessible, well-structured interfaces, and I enjoy turning complex business requirements into clear, reliable UI.",
-        "I’m currently open to remote frontend roles where I can bring that mix of product experience, accessibility and pragmatic engineering to a team that ships.",
+        "I’m a software engineer with 15+ years developing, maintaining, and modernizing web applications for SaaS platforms, B2B products, and enterprise business systems. My core is frontend engineering with React, Angular, TypeScript, and JavaScript, backed by hands-on Node.js/Express and REST API integration, plus earlier experience with C#, ASP.NET, PHP, and SOAP services.",
+        "I’m especially useful in established products: understanding business rules, navigating large codebases, improving maintainability, and delivering practical changes alongside cross-functional teams.",
       ],
       facts: [
         { label: "Experience", value: "15+ years" },
         { label: "Location", value: "Lima, Peru · GMT-5" },
-        { label: "Languages", value: "Spanish native · English B1" },
+        {
+          label: "Languages",
+          value:
+            "Spanish native · English B1 — technical reading & written async work",
+        },
         { label: "Availability", value: "Remote · Full-time" },
+        {
+          label: "Focus",
+          value: "Senior Frontend / Software Engineer",
+        },
+        { label: "Domain", value: "SaaS · B2B · Enterprise" },
       ],
       cvBtn: "DOWNLOAD CV",
       cvAria: "Download Barrie Freyre’s CV in English (PDF)",
@@ -176,6 +186,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             "Designed and implemented the Targeted List module, letting marketing teams segment customers with configurable criteria, save configurations and export data for targeted campaigns.",
             "Contributed to the React-based Online Booking platform inside an Nx monorepo, using Redux Toolkit for state management and building customer-facing features.",
             "Investigated and resolved production issues through frontend debugging and API response validation, working with backend engineers to keep applications stable.",
+            "Worked day-to-day in English with US/UK-based teammates through Slack, tickets and written updates, reading technical documentation and reporting progress asynchronously.",
           ],
           stack:
             "Angular · React · TypeScript · RxJS · Nx · Redux Toolkit · REST APIs",
@@ -303,22 +314,31 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       imPrefix: "Soy ",
       name: "Barrie Freyre",
       dot: ".",
-      bio: "Radicado en Perú, soy un desarrollador front-end apasionado por crear aplicaciones web accesibles que encanten a los usuarios.",
+      bio: "Con base en Perú, soy ingeniero de software con más de 15 años ayudando a equipos a construir y modernizar productos web SaaS y B2B. Convierto reglas de negocio complejas en interfaces accesibles, mantenibles y confiables en producción.",
+      openTo: "Abierto a roles remotos Senior Frontend / Software Engineer.",
       contactBtn: "CONTÁCTAME",
       portraitAlt: "Retrato de Barrie Freyre",
     },
     about: {
       sectionTitle: "Sobre mí",
       paragraphs: [
-        "Soy ingeniero de software y vivo en Lima, Perú. Tengo más de 15 años diseñando, construyendo y manteniendo aplicaciones web para plataformas SaaS, productos B2B y sistemas empresariales.",
-        "La mayor parte de mi carrera ha sido en el frontend — Angular, React y TypeScript — complementado con integraciones REST y SOAP, modernización de aplicaciones heredadas y soporte en producción. Me importan las interfaces accesibles y bien estructuradas, y disfruto convertir requerimientos de negocio complejos en UI clara y confiable.",
-        "Hoy estoy abierto a roles frontend remotos donde pueda aportar esa mezcla de experiencia de producto, accesibilidad e ingeniería pragmática a un equipo que entrega.",
+        "Soy ingeniero de software con más de 15 años desarrollando, manteniendo y modernizando aplicaciones web para plataformas SaaS, productos B2B y sistemas empresariales. Mi base es la ingeniería frontend con React, Angular, TypeScript y JavaScript, complementada con experiencia práctica en Node.js/Express e integración de APIs REST, además de experiencia previa con C#, ASP.NET, PHP y servicios SOAP.",
+        "Soy especialmente útil en productos ya establecidos: entender reglas de negocio, moverme en codebases grandes, mejorar la mantenibilidad y entregar cambios prácticos junto a equipos multidisciplinarios.",
       ],
       facts: [
         { label: "Experiencia", value: "15+ años" },
         { label: "Ubicación", value: "Lima, Perú · GMT-5" },
-        { label: "Idiomas", value: "Español nativo · Inglés B1" },
+        {
+          label: "Idiomas",
+          value:
+            "Español nativo · Inglés B1 — lectura técnica y comunicación escrita async",
+        },
         { label: "Disponibilidad", value: "Remoto · Tiempo completo" },
+        {
+          label: "Enfoque",
+          value: "Senior Frontend / Software Engineer",
+        },
+        { label: "Dominio", value: "SaaS · B2B · Empresarial" },
       ],
       cvBtn: "DESCARGAR CV",
       cvAria: "Descargar el CV de Barrie Freyre en español (PDF)",
@@ -339,6 +359,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
             "Diseñé e implementé el módulo Targeted List, que permite a marketing segmentar clientes con criterios configurables, guardar configuraciones y exportar datos para campañas dirigidas.",
             "Contribuí a la plataforma Online Booking basada en React dentro de un monorepositorio Nx, usando Redux Toolkit para el estado y construyendo funcionalidades de cara al cliente.",
             "Investigué y resolví incidencias en producción mediante depuración frontend y validación de respuestas de APIs, junto a ingenieros backend para mantener la estabilidad.",
+            "Trabajé día a día en inglés con compañeros de EE. UU. y Reino Unido mediante Slack, tickets y actualizaciones escritas, leyendo documentación técnica y reportando avances de forma asíncrona.",
           ],
           stack:
             "Angular · React · TypeScript · RxJS · Nx · Redux Toolkit · APIs REST",

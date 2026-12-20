@@ -4,7 +4,6 @@
  */
 
 import React from "react";
-import { IconDownload } from "./Icons";
 
 export interface AboutFact {
   label: string;
@@ -15,9 +14,6 @@ export interface AboutTranslations {
   sectionTitle: string;
   paragraphs: string[];
   facts: AboutFact[];
-  cvBtn: string;
-  cvAria: string;
-  cvHref: string;
 }
 
 interface AboutSectionProps {
@@ -25,8 +21,8 @@ interface AboutSectionProps {
 }
 
 /**
- * Presentation block that introduces Barrie: positioning copy, a compact fact
- * sheet and a download link to the CV matching the active language.
+ * Presentation block that introduces Barrie: positioning copy and a compact
+ * fact sheet. CV downloads live in the header and hero.
  */
 export const AboutSection: React.FC<AboutSectionProps> = ({ t }) => {
   return (
@@ -49,16 +45,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ t }) => {
               </p>
             ))}
           </div>
-
-          <a
-            href={t.cvHref}
-            download
-            aria-label={t.cvAria}
-            className="btn-underline mt-8 md:mt-10 focus-visible:outline-2 focus-visible:outline-[#4EE1A0] focus-visible:outline-offset-6"
-          >
-            {t.cvBtn}
-            <IconDownload className="w-4 h-4 md:w-5 md:h-5" />
-          </a>
         </div>
 
         {/* Fact sheet */}

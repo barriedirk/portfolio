@@ -5,6 +5,7 @@
 
 import React from "react";
 import { Language } from "../data/translations";
+import { IconDownload } from "./Icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SocialLinks } from "./SocialLinks";
 
@@ -15,12 +16,14 @@ interface SiteHeaderProps {
   opensInNewTab: string;
   lang: Language;
   setLang: (lang: Language) => void;
+  cvHref: string;
+  cvAria: string;
   homeHref?: string;
   onHomeClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 /**
- * Top navigation bar: logo, social links, and language switcher.
+ * Top navigation bar: logo, social links, CV download, and language switcher.
  */
 export const SiteHeader: React.FC<SiteHeaderProps> = ({
   logo,
@@ -29,6 +32,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   opensInNewTab,
   lang,
   setLang,
+  cvHref,
+  cvAria,
   homeHref = "#top",
   onHomeClick,
 }) => {
@@ -42,12 +47,21 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         {logo}
       </a>
 
-      <div className="flex items-center gap-6 md:gap-8 md:pr-[30px]">
+      <div className="flex items-center gap-4 sm:gap-5 md:gap-6 md:pr-[30px]">
         <SocialLinks
           ariaLabel={socialAria}
           opensInNewTabLabel={opensInNewTab}
           className="gap-5 md:gap-6"
         />
+        <a
+          href={cvHref}
+          download
+          aria-label={cvAria}
+          className="inline-flex items-center gap-1.5 text-[12px] md:text-[13px] font-bold tracking-[1.5px] uppercase text-[#D9D9D9]/70 hover:text-[#4EE1A0] focus-visible:text-[#4EE1A0] focus-visible:outline-2 focus-visible:outline-[#4EE1A0] focus-visible:outline-offset-4 transition-colors rounded-sm"
+        >
+          CV
+          <IconDownload className="w-3.5 h-3.5" />
+        </a>
         <LanguageSwitcher
           lang={lang}
           setLang={setLang}

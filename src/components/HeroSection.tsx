@@ -5,7 +5,7 @@
 
 import React from "react";
 import { HERO_PORTRAIT_IMAGE } from "../data/projects";
-import { PatternCircle, PatternRings } from "./Icons";
+import { IconDownload, PatternCircle, PatternRings } from "./Icons";
 import { ScrollDrivenHeroVideo } from "./ScrollDrivenHeroVideo";
 
 interface HeroTranslations {
@@ -15,12 +15,20 @@ interface HeroTranslations {
   name: string;
   dot: string;
   bio: string;
+  openTo: string;
   contactBtn: string;
   portraitAlt: string;
 }
 
+interface HeroCvLink {
+  href: string;
+  label: string;
+  ariaLabel: string;
+}
+
 interface HeroSectionProps {
   t: HeroTranslations;
+  cv: HeroCvLink;
   onContactClick: () => void;
 }
 
@@ -29,6 +37,7 @@ interface HeroSectionProps {
  */
 export const HeroSection: React.FC<HeroSectionProps> = ({
   t,
+  cv,
   onContactClick,
 }) => {
   return (
@@ -63,11 +72,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <span>{t.dot}</span>
         </h1>
 
-        <p className="body-l text-[#D9D9D9] mt-6 md:mt-[60px] lg:mt-[43px] mb-6 md:mb-[34px] lg:mb-[66px] max-w-[445px] mx-auto md:mx-0">
+        <p className="body-l text-[#D9D9D9] mt-6 md:mt-[60px] lg:mt-[43px] mb-4 md:mb-5 max-w-[445px] mx-auto md:mx-0">
           {t.bio}
         </p>
 
-        <div>
+        <p className="flex items-center justify-center md:justify-start gap-2 mb-6 md:mb-[34px] lg:mb-[48px] text-sm font-medium text-[#4EE1A0]">
+          <span
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#4EE1A0]"
+            aria-hidden="true"
+          />
+          {t.openTo}
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-8 gap-y-4">
           <button
             type="button"
             onClick={onContactClick}
@@ -75,6 +92,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             {t.contactBtn}
           </button>
+          <a
+            href={cv.href}
+            download
+            aria-label={cv.ariaLabel}
+            className="btn-underline"
+          >
+            {cv.label}
+            <IconDownload className="w-4 h-4 md:w-5 md:h-5" />
+          </a>
         </div>
       </div>
     </section>
