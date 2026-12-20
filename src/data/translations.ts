@@ -16,6 +16,7 @@ export interface TranslatedProject {
 }
 
 export interface Translations {
+  homePageTitle: string;
   header: {
     logo: string;
     socialAria: string;
@@ -128,6 +129,8 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Language, Translations> = {
   en: {
+    homePageTitle:
+      "Barrie Freyre — Software Engineer | React · Angular · SaaS & B2B",
     header: {
       logo: "barriefreyre",
       socialAria: "Social media",
@@ -301,6 +304,8 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
   },
   es: {
+    homePageTitle:
+      "Barrie Freyre — Ingeniero de Software | React · Angular · SaaS y B2B",
     header: {
       logo: "barriefreyre",
       socialAria: "Redes sociales",

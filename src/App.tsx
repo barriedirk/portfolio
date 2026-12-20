@@ -49,10 +49,8 @@ export default function App() {
 
   useEffect(() => {
     document.title =
-      route === "projects"
-        ? t.projects.pageTitle
-        : "Barrie Freyre — Portfolio";
-  }, [route, t.projects.pageTitle]);
+      route === "projects" ? t.projects.pageTitle : t.homePageTitle;
+  }, [route, t.homePageTitle, t.projects.pageTitle]);
 
   const [selectedProject, setSelectedProject] =
     useState<TranslatedProject | null>(null);
