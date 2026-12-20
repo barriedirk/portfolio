@@ -29,3 +29,9 @@ readme-nx.md
 
 # Notas personales (no subir)
 ENGLISH_PRACTICE.md
+
+# Artefactos locales de skills de IA (no subir)
+.agents/
+.continue/
+.windsurf/
+skills-lock.json
