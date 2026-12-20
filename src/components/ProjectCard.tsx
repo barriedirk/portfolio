@@ -42,7 +42,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           src={project.image}
           alt={project.title}
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover transition-transform duration-200 ease-out lg:group-hover:scale-[1.02]"
+          className="w-full h-full object-cover transition-transform duration-200 ease-out motion-safe:lg:group-hover:scale-[1.02]"
         />
 
         {/* Honest source label: every item is a self-directed challenge */}
@@ -94,7 +94,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <span
               id={`card-tooltip-live-${project.id}`}
               role="tooltip"
-              className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-10"
+              className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-10"
             >
               {liveSiteTooltip}
               <span
@@ -120,7 +120,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <span
               id={`card-tooltip-repo-${project.id}`}
               role="tooltip"
-              className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-10"
+              className="pointer-events-none absolute bottom-full right-0 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-10"
             >
               {githubTooltip}
               <span

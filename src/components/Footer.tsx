@@ -32,7 +32,7 @@ export default function Footer({
   onHomeClick,
 }: FooterProps) {
   return (
-    <footer className="relative bg-[#242424] border-t border-white/25 pt-10 md:pt-[30px] lg:pt-[47px] pb-[60px] md:pb-10 lg:pb-[92px]">
+    <footer className="site-footer relative bg-[#242424] border-t border-white/25 pt-10 md:pt-[30px] lg:pt-[47px] pb-[60px] md:pb-10 lg:pb-[92px]">
       <div className="relative max-w-[1110px] mx-auto px-4 md:px-8 lg:px-0 flex flex-col md:flex-row items-center justify-between gap-5">
         <div className="flex items-center gap-6">
           <a

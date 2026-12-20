@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Language, TRANSLATIONS, TranslatedProject } from "./data/translations";
 import { useRoute, type AppRoute } from "./hooks/useRoute";
+import { prefersReducedMotion } from "./utils/motion";
 import { ProjectModal } from "./components/ProjectModal";
 import { DesignSystemModal } from "./components/DesignSystemModal";
 import { HeroSection } from "./components/HeroSection";
@@ -52,6 +53,17 @@ export default function App() {
       route === "projects" ? t.projects.pageTitle : t.homePageTitle;
   }, [route, t.homePageTitle, t.projects.pageTitle]);
 
+  // Route changes replace the visible view; route focus to the main container
+  // so keyboard and screen-reader users land in the new context.
+  const isInitialRoute = useRef(true);
+  useEffect(() => {
+    if (isInitialRoute.current) {
+      isInitialRoute.current = false;
+      return;
+    }
+    document.getElementById("content")?.focus({ preventScroll: true });
+  }, [route]);
+
   const [selectedProject, setSelectedProject] =
     useState<TranslatedProject | null>(null);
   const [modalMode, setModalMode] = useState<"preview" | "code">("preview");
@@ -66,7 +78,9 @@ export default function App() {
   }, [lang, t.projects.list, selectedProject]);
 
   const scrollToContact = () => {
-    contactSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    contactSectionRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
     setTimeout(() => {
       nameInputRef.current?.focus();
     }, 450);
@@ -117,7 +131,10 @@ export default function App() {
       return;
     }
     event.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   };
 
   const handleSkipLink = (event: MouseEvent<HTMLAnchorElement>) => {

@@ -38,7 +38,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   onHomeClick,
 }) => {
   return (
-    <header className="relative z-30 max-w-[1110px] mx-auto px-4 md:px-8 lg:px-0 pt-5 md:pt-[29px] lg:pt-[39px] flex flex-col md:flex-row items-center justify-between gap-5">
+    <header className="site-header relative z-30 max-w-[1110px] mx-auto px-4 md:px-8 lg:px-0 pt-5 md:pt-[29px] lg:pt-[39px] flex flex-col md:flex-row items-center justify-between gap-5">
       <a
         href={homeHref}
         onClick={onHomeClick}

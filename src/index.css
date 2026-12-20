@@ -33,6 +33,57 @@
   }
 }
 
+/* Same-document route view transitions (View Transitions API).
+   Header and footer persist across routes, so they keep their own names and
+   stay stable while the route content cross-fades. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.site-footer {
+  view-transition-name: site-footer;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-old(root) {
+  animation-name: view-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: view-fade-in;
+}
+
+@keyframes view-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Honor reduced-motion preferences: instant route changes and scrolling.
+   Color transitions on links/buttons stay intact. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Native modal dialogs: keep scroll gestures from chaining to the page behind.
    ::backdrop must be a (non-scrollable) scroll container for overscroll-behavior to apply. */
 dialog:modal {

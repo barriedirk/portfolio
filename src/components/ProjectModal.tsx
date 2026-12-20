@@ -156,7 +156,7 @@ export function ProjectModal({
                 <span
                   id={`header-tooltip-live-${project.id}`}
                   role="tooltip"
-                  className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
+                  className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
                 >
                   {t.liveSiteTooltip}
                   <span
@@ -182,7 +182,7 @@ export function ProjectModal({
                 <span
                   id={`header-tooltip-repo-${project.id}`}
                   role="tooltip"
-                  className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
+                  className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
                 >
                   {t.githubTooltip}
                   <span
@@ -313,7 +313,7 @@ export function ProjectModal({
                       <span
                         id={`tooltip-action-live-${project.id}`}
                         role="tooltip"
-                        className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
+                        className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
                       >
                         {t.liveSiteTooltip}
                         <span
@@ -340,7 +340,7 @@ export function ProjectModal({
                       <span
                         id={`tooltip-action-repo-${project.id}`}
                         role="tooltip"
-                        className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
+                        className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
                       >
                         {t.githubTooltip}
                         <span
@@ -406,7 +406,7 @@ export function ProjectModal({
                     <span
                       id={`tooltip-code-repo-${project.id}`}
                       role="tooltip"
-                      className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
+                      className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 scale-95 group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-150 motion-reduce:scale-100 motion-reduce:transition-none px-2.5 py-1 text-xs font-normal text-white bg-[#151515] border border-white/20 rounded shadow-xl whitespace-nowrap z-50"
                     >
                       {t.githubTooltip}
                       <span
